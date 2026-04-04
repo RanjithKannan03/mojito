@@ -14,8 +14,10 @@ const FirstPage = () => {
   return (
     <main>
       <Navbar />
-      <Hero />
-      <Cocktals />
+      <div className="" id="parent">
+        <Hero />
+        <Cocktals />
+      </div>
       <About />
     </main>
   );

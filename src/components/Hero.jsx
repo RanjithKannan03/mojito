@@ -70,9 +70,13 @@ const Hero = () => {
 
     // production
     // videoRef.current.onloadedmetadata = () => {
-    //   tl.to(
+    //   tl.fromTo(
     //     videoRef.current,
     //     {
+    //       opacity: 1,
+    //     },
+    //     {
+    //       opacity: 0.5,
     //       currentTime: videoRef.current.duration,
     //     },
     //   );
@@ -93,9 +97,9 @@ const Hero = () => {
     // pin till end of page while the scroll animation ends earlier
 
     ScrollTrigger.create({
-      trigger: "#hero",
-      start: "center 50%",
-      end: isMobile ? "152% top" : "bottom top",
+      trigger: "#parent",
+      start: "top top",
+      end: "bottom bottom",
       pin: "video",
       invalidateOnRefresh: true,
     });

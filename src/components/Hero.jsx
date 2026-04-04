@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { SplitText } from "gsap/all";
 import { useMediaQuery } from "react-responsive";
+import { ScrollTrigger } from "gsap/all";
 
 const Hero = () => {
   const videoRef = useRef();
@@ -48,12 +49,13 @@ const Hero = () => {
           start: "top top",
           end: "bottom top",
           scrub: true,
+          invalidateOnRefresh: true,
         },
       })
       .to(".right-leaf", { y: 200 }, 0)
       .to(".left-leaf", { y: -200 }, 0);
 
-    const startValue = isMobile ? "top 50%" : "center 60%";
+    const startValue = isMobile ? "top 50%" : "center 50%";
     const endValue = isMobile ? "120% top" : "bottom top";
 
     const tl = gsap.timeline({
@@ -62,7 +64,7 @@ const Hero = () => {
         start: startValue,
         end: endValue,
         scrub: true,
-        pin: true,
+        invalidateOnRefresh: true,
       },
     });
 
@@ -87,6 +89,16 @@ const Hero = () => {
         currentTime: videoRef.current.duration,
       },
     );
+
+    // pin till end of page while the scroll animation ends earlier
+
+    ScrollTrigger.create({
+      trigger: "#hero",
+      start: "center 50%",
+      end: isMobile ? "152% top" : "bottom top",
+      pin: "video",
+      invalidateOnRefresh: true,
+    });
   }, []);
   return (
     <>
@@ -112,9 +124,9 @@ const Hero = () => {
             </div>
             <div className="view-cocktails">
               <p className="subtitle">
-                Every cocktail we serve is a reflection of our obsession with
-                detail — from the first muddle to the final garnish. That care
-                is what turns a simple drink into something truly memorable.
+                Every cocktail on our menu is a blend of premium ingredients,
+                creative flair, and timeless recipes — designed to delight your
+                senses.
               </p>
               <a href="#cocktails">View Cocktails</a>
             </div>

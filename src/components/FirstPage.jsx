@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger, SplitText } from "gsap/all";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
+import Cocktals from "./Cocktals";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -13,6 +14,7 @@ const FirstPage = () => {
     <main>
       <Navbar />
       <Hero />
+      <Cocktals />
     </main>
   );
 };

@@ -77,9 +77,16 @@ const Hero = () => {
     // };
 
     //dev
-    tl.to(videoRef.current, {
-      currentTime: videoRef.current.duration,
-    });
+    tl.fromTo(
+      videoRef.current,
+      {
+        opacity: 1,
+      },
+      {
+        opacity: 0.5,
+        currentTime: videoRef.current.duration,
+      },
+    );
   }, []);
   return (
     <>

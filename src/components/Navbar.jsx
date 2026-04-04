@@ -1,9 +1,9 @@
-import Link from "next/link";
+"use client";
+
 import React from "react";
 import { navLinks } from "@/utils/constants";
-import Image from "next/image";
-import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
 
 const Navbar = () => {
   useGSAP(() => {
@@ -11,7 +11,8 @@ const Navbar = () => {
       scrollTrigger: {
         trigger: "nav",
         start: "bottom top",
-        toggleActions: "restart none reset none",
+        // markers: true,
+        toggleActions: "restart none none reset",
       },
     });
 
@@ -22,35 +23,25 @@ const Navbar = () => {
       },
       {
         backgroundColor: "#00000050",
-        backgroundFilter: "blur(10px)",
+        backdropFilter: "blur(10px)",
         duration: 1,
         ease: "power1.inOut",
       },
     );
-  }, []);
-  return (
-    <nav>
-      <div>
-        <Link href="#homw" className="flex items-center gap-2">
-          <div className="relative aspect-square">
-            <Image
-              src={"/images/logo.png"}
-              alt="logo"
-              fill
-              className="object-contain"
-              priority
-            />
-          </div>
-          <p>Velvet Pour</p>
-        </Link>
+  });
 
+  return (
+    <nav className="">
+      <div>
+        <a href="#home" className="flex items-center gap-2">
+          <img src="/images/logo.png" alt="logo" />
+          <p>Velvet Pour</p>
+        </a>
         <ul>
-          {navLinks.map((link) => {
+          {navLinks.map((link, index) => {
             return (
               <li key={link.id}>
-                <Link href={`#${link.id}`}>
-                  <p>{link.title}</p>
-                </Link>
+                <a href={`#${link.id}`}>{link.title}</a>
               </li>
             );
           })}

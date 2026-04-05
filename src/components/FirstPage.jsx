@@ -7,6 +7,9 @@ import Navbar from "./Navbar";
 import Hero from "./Hero";
 import Cocktals from "./Cocktals";
 import About from "./About";
+import Art from "./Art";
+import Menu from "./Menu";
+import Contact from "./Contact";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -19,6 +22,11 @@ const FirstPage = () => {
         <Cocktals />
       </div>
       <About />
+      <Art />
+      <div className="overflow-hidden">
+        <Menu />
+      </div>
+      <Contact />
     </main>
   );
 };
